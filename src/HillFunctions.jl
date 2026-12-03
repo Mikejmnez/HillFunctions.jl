@@ -9,7 +9,6 @@ include("types.jl")
 include("core.jl")
 include("normalize.jl")
 include("eigensolvers.jl")
-include("io_api.jl")
 include("sweep.jl")
 include("solve.jl")
 
@@ -35,6 +34,5 @@ export HillSolution,
     sweep_eigvals_threaded,
     sweep_even_eigenfunctions,
     sweep_odd_eigenfunctions
-AbstractSweepWriter, write_step!, close_writer
 
 end

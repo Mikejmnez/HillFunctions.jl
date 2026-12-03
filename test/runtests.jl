@@ -2,13 +2,6 @@ using HillFunctions
 using Test
 using LinearAlgebra
 
-# Bilinear norm (no conjugation)
-function bilinear_norm(v; symmetry::Symbol)
-    fac = symmetry === :even ? 2 : 1
-    return fac * (v[1] * v[1]) + sum(x -> x * x, @view v[2:end])
-end
-
-# Bilinear inner product (NO conjugation)
 bilinear_inner(v1, v2) = sum(v1 .* v2)
 
 
@@ -97,7 +90,7 @@ end
     vals, vecs = even_eigen(q, N, alphas)
 
     for j in axes(vecs, 2)
-        nrm = bilinear_norm(@view vecs[:, j]; symmetry = :even)
+        nrm = HillFunctions._bilinear_norm(Even, @view vecs[:, j])
         @test isapprox(nrm, one(nrm); atol = 1e-8, rtol = 1e-8)
     end
 end
@@ -110,7 +103,7 @@ end
     vals, vecs = odd_eigen(q, N, alphas)
 
     for j in axes(vecs, 2)
-        nrm = bilinear_norm(@view vecs[:, j]; symmetry = :odd)
+        nrm = HillFunctions._bilinear_norm(Odd, @view vecs[:, j])
         @test isapprox(nrm, one(nrm); atol = 1e-8, rtol = 1e-8)
     end
 end
@@ -123,7 +116,7 @@ end
     vals, vecs = even_eigen(q, N, alphas; prec_bits = 256)
 
     for j in axes(vecs, 2)
-        nrm = bilinear_norm(@view vecs[:, j]; symmetry = :even)
+        nrm = HillFunctions._bilinear_norm(Even, @view vecs[:, j])
         @test isapprox(nrm, one(nrm); atol = big"1e-40")
     end
 end
@@ -340,15 +333,6 @@ end
 
 end
 
-@testset "HillFunctions sweep writer" begin
-
-    try
-        @eval using JLD2
-        include("test_io_jld2.jl")
-    catch err
-        @info "Skipping JLD2 I/O tests (JLD2 not available in test env)." err
-    end
-end
 
 
 @testset "test dense sweep of eigenpairs for range of q-values" begin

@@ -1,6 +1,6 @@
-# --------------------------
-# Boundary conditions
-# --------------------------
+abstract type Symmetry end
+struct Even <: Symmetry end
+struct Odd <: Symmetry end
 
 abstract type BoundaryCondition end
 struct Neumann <: BoundaryCondition end
@@ -29,6 +29,5 @@ struct HillSolution{T}
     Φo::Matrix{T}
 end
 
-# Convenience constructor for an all-empty solution of element type T.
 HillSolution(::Type{T}) where {T} =
     HillSolution{T}(T[], T[], Matrix{T}(undef, 0, 0), Matrix{T}(undef, 0, 0))

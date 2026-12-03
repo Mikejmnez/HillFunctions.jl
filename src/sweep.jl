@@ -1,9 +1,8 @@
 """
-    sweep_eigen(::Type{S}, qs, N, alphas; prec_bits=nothing, writer=nothing, callback=nothing)
+    sweep_eigen(::Type{S}, qs, N, alphas; prec_bits=nothing, callback=nothing)
 
 Iterate over qs, computing eigenpairs for each q using the same logic as `even_eigen` / `odd_eigen`.
 
-- If `writer` is provided, calls `write_step!(writer, iq, q, λ, V)` each iteration.
 - If `callback` is provided, calls `callback(iq, q, λ, V)` each iteration.
 
 Returns `nothing` (streaming workflow).
@@ -14,7 +13,6 @@ function sweep_eigen(
     N::Integer,
     alphas::AbstractVector{<:Real};
     prec_bits::Union{Nothing,Int} = nothing,
-    writer::Union{Nothing,AbstractSweepWriter} = nothing,
     progress = nothing,
     callback::Union{Nothing,Function} = nothing,
 ) where {S<:Symmetry}
@@ -24,7 +22,6 @@ function sweep_eigen(
 
         progress === nothing || progress(iq, nq, q)
         callback === nothing || callback(iq, q, λ, V)
-        writer === nothing || write_step!(writer, iq, q, λ, V)
 
     end
     return nothing
@@ -46,7 +43,6 @@ function _adaptive_R(q, N::Integer, alphas::AbstractVector{<:Real}; G::Real = 7)
     X = RT(abs(q)) * amax
     X == zero(RT) && return 10
 
-    # 1-based position of the largest |alpha| (first one on ties), capped at 4
     m_max = min(imax - firstindex(alphas) + 1, 4)
 
     R = ceil(Int, m_max * (RT(G) / RT(2)) * sqrt(X))
@@ -138,11 +134,10 @@ function collect_sweep_eigen(
     R0 = promote_type(Rq, eltype(alphas))
     Tr = _realfloat_type(R0)
 
-    # Matrix/eigensystem element type dictated by q being real vs complex
     T = (Q <: Real) ? Tr : Complex{Tr}
 
-    qvec = copy(qs)                          # Vector{Q}
-    vals = Vector{Vector{T}}(undef, nq)      # ragged lengths allowed
+    qvec = copy(qs)
+    vals = Vector{Vector{T}}(undef, nq)
     vecs = Vector{Matrix{T}}(undef, nq)
 
     @inbounds for iq = 1:nq
@@ -178,10 +173,8 @@ function collect_sweep_eigen_dense(
     nq = length(qs)
     nq == 0 && throw(ArgumentError("qs must be non-empty"))
 
-    # internal solve size: Odd uses N+1 so odd_matrix is N×N
     Nsolve = (S === Odd) ? (N + 1) : N
 
-    # type driven by q + alphas
     Rq = Q <: Real ? Q : real(Q)
     R0 = promote_type(Rq, eltype(alphas))
     Tr = _realfloat_type(R0)
