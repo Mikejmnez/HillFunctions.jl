@@ -1,3 +1,7 @@
+abstract type Symmetry end
+struct Even <: Symmetry end
+struct Odd <: Symmetry end
+
 abstract type BoundaryCondition end
 struct Neumann <: BoundaryCondition end
 struct Dirichlet <: BoundaryCondition end

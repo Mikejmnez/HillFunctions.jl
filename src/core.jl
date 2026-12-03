@@ -1,10 +1,4 @@
-abstract type Symmetry end
-struct Even <: Symmetry end
-struct Odd <: Symmetry end
-
-# helper: ensure sqrt(2) etc never forces Complex{Int} matrices
 _realfloat_type(::Type{T}) where {T} = T <: Integer ? Float64 : T
-
 _matrix_eltype(q, Tr::Type) = q isa Real ? Tr : Complex{Tr}
 
 
