@@ -2,13 +2,11 @@ using HillFunctions
 using Test
 using LinearAlgebra
 
-# Bilinear norm (no conjugation)
 function bilinear_norm(v; symmetry::Symbol)
     fac = symmetry === :even ? 2 : 1
     return fac * (v[1] * v[1]) + sum(x -> x * x, @view v[2:end])
 end
 
-# Bilinear inner product (NO conjugation)
 bilinear_inner(v1, v2) = sum(v1 .* v2)
 
 

@@ -1,7 +1,3 @@
-# --------------------------
-# Boundary conditions
-# --------------------------
-
 abstract type BoundaryCondition end
 struct Neumann <: BoundaryCondition end
 struct Dirichlet <: BoundaryCondition end
@@ -29,6 +25,5 @@ struct HillSolution{T}
     Φo::Matrix{T}
 end
 
-# Convenience constructor for an all-empty solution of element type T.
 HillSolution(::Type{T}) where {T} =
     HillSolution{T}(T[], T[], Matrix{T}(undef, 0, 0), Matrix{T}(undef, 0, 0))
