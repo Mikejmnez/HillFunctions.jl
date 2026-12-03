@@ -1,6 +1,5 @@
 module HillFunctions
 
-using SparseArrays
 using LinearAlgebra
 using GenericSchur
 using FFTW
