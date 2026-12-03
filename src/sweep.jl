@@ -1,9 +1,8 @@
 """
-    sweep_eigen(::Type{S}, qs, N, alphas; prec_bits=nothing, writer=nothing, callback=nothing)
+    sweep_eigen(::Type{S}, qs, N, alphas; prec_bits=nothing, callback=nothing)
 
 Iterate over qs, computing eigenpairs for each q using the same logic as `even_eigen` / `odd_eigen`.
 
-- If `writer` is provided, calls `write_step!(writer, iq, q, λ, V)` each iteration.
 - If `callback` is provided, calls `callback(iq, q, λ, V)` each iteration.
 
 Returns `nothing` (streaming workflow).
@@ -14,7 +13,6 @@ function sweep_eigen(
     N::Integer,
     alphas::AbstractVector{<:Real};
     prec_bits::Union{Nothing,Int} = nothing,
-    writer::Union{Nothing,AbstractSweepWriter} = nothing,
     progress = nothing,
     callback::Union{Nothing,Function} = nothing,
 ) where {S<:Symmetry}
@@ -24,7 +22,6 @@ function sweep_eigen(
 
         progress === nothing || progress(iq, nq, q)
         callback === nothing || callback(iq, q, λ, V)
-        writer === nothing || write_step!(writer, iq, q, λ, V)
 
     end
     return nothing

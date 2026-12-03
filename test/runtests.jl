@@ -340,15 +340,6 @@ end
 
 end
 
-@testset "HillFunctions sweep writer" begin
-
-    try
-        @eval using JLD2
-        include("test_io_jld2.jl")
-    catch err
-        @info "Skipping JLD2 I/O tests (JLD2 not available in test env)." err
-    end
-end
 
 
 @testset "test dense sweep of eigenpairs for range of q-values" begin
