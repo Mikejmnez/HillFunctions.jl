@@ -28,7 +28,7 @@ The class of Hills Problems belongs to the general class of Boundary Value Probl
 
 $$\frac{d^2\phi_{2n}}{dy^2} + \left[a_{2n} - q\cos(2y)\right]\phi_{2n} = 0$$
 
-where $q$ is the canonical parameter and $a_{2n}(q)$ is the eigenvalue associated with each eigenfunction. What makes this library special is that the $q-$ parameter may be (purely) imaginary. As a result of this, the resulting linear differential equation becomes non-Hermitian. This means that in some cases, the eigenvectors become near-degenerate (infinite) and, require `BigFloat` precision. HillFuncions enables computing the entire eigenspectra for imaginary $q$ values are `BigFloat` precision, retaining accuracy in the linear transformation between normal modes and Hills eigenfunctions.
+where $q$ is the canonical parameter and $a_{2n}(q)$ is the eigenvalue associated with each eigenfunction. What makes this library special is that the $q-$ parameter may be (purely) imaginary. As a result of this, the resulting linear differential equation becomes `non-Hermitian`. This means that in some cases, the eigenvectors become near-degenerate (infinite) and for a wide class of periodic coefficients $U$, the spectra experiences `Exceptional Points (EPs)`. To retain accurate at at arbitrary large imaginary $q$ values requires arbitrary large precision. `HillFunctions.jl` enables computing the (truncated) eigenspectra for imaginary $q$ values with `BigFloat` precision, retaining accuracy in the linear transformation between normal modes and Hills eigenfunctions.
 
 ### Why written in Julia?
 
