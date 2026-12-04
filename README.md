@@ -4,6 +4,9 @@
 [![Dev](https://img.shields.io/badge/docs-dev-blue.svg)](https://Mikejmnez.github.io/HillFunctions.jl/dev/)
 [![Build Status](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Coverage](https://codecov.io/gh/Mikejmnez/HillFunctions.jl/branch/main/graph/badge.svg)](https://codecov.io/gh/Mikejmnez/HillFunctions.jl)
+[![Format](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/format.yml/badge.svg?branch=main)](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/format.yml?query=branch%3Amain)
+[![Documentation](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/Documentation.yml/badge.svg?branch=main)](https://github.com/Mikejmnez/HillFunctions.jl/actions/workflows/Documentation.yml?query=branch%3Amain)
+[![Aqua QA](https://juliatesting.github.io/Aqua.jl/dev/assets/badge.svg)](https://github.com/JuliaTesting/Aqua.jl)
 
 
 Computes the eigenvalues and eigenfunctions of a type of Hill's equation studied by Strutt M (1948). The even eigenvalue problem is determined by
@@ -52,6 +55,6 @@ Soln = solve(q, y, Neumann(), cos.(y));
 an, Φe = Soln.an, Soln.Φe;
 
 an[1]
-0.5724138998682218055951811674462971267781146690185241832839447692302499312121972 + 0.001887899618221751639373053050028214746073759935266849171191908846350108364841184im
+# 0.5724138998682218055951811674462971267781146690185241832839447692302499312121972 + 0.001887899618221751639373053050028214746073759935266849171191908846350108364841184im
 ```
 

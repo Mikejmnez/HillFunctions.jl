@@ -7,8 +7,6 @@ on:
   pull_request:
   workflow_dispatch:
 concurrency:
-  # Skip intermediate builds: always.
-  # Cancel intermediate builds: only if it is a pull request build.
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ startsWith(github.ref, 'refs/pull/') }}
 jobs:
@@ -30,60 +28,9 @@ jobs:
       - uses: julia-actions/cache@v2
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          julia_args: --threads=2
       - uses: julia-actions/julia-processcoverage@v1
       - uses: codecov/codecov-action@v4
         with:
           files: lcov.info
-
-  format:
-    name: Format (JuliaFormatter)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: '1.11'
-
-      - uses: julia-actions/cache@v2
-
-      - name: Install JuliaFormatter (in project env)
-        run: |
-          julia --project=. -e 'using Pkg; Pkg.add("JuliaFormatter"); Pkg.instantiate()'
-
-      - name: Run formatter
-        run: |
-          julia --project=. -e 'using JuliaFormatter; format(".", verbose=false)'
-
-      - name: Fail if formatting changed files
-        run: |
-          git diff --exit-code
-
-  docs:
-    name: Documentation
-    needs: [format, test]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      statuses: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: julia-actions/setup-julia@v2
-        with:
-          version: '1'
-      - name: Configure doc environment
-        run: |
-          julia --project=docs/ -e '
-            using Pkg
-            Pkg.develop(PackageSpec(path=pwd()))
-            Pkg.instantiate()'
-      - uses: julia-actions/julia-buildpkg@v1
-      - uses: julia-actions/julia-docdeploy@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - run: |
-          julia --project=docs -e '
-            using Documenter: DocMeta, doctest
-            using HillFunctions
-            DocMeta.setdocmeta!(HillFunctions, :DocTestSetup, :(using HillFunctions); recursive=true)
-            doctest(HillFunctions)'
