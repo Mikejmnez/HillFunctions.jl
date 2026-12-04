@@ -24,11 +24,11 @@ $$\left.\phi_{2n+2}\right|_{y=0} = \left.\phi_{2n+2}\right|_{y=\pi} = 0$$. The d
 The function $U(2y)$ is an integrable and periodic, and $q$ is a purely imaginary parameter.
 
 ## Why this library: BigFloat Precision at arbitrary large |q|
-The class of Hills Problems belongs to the general class of Boundary Value Problems (BVP) of Differential Equations (DEs) with periodic coefficients. The simples such case is Mathieu's Equation
+The class of Hill's eigenvalue problems belongs to the general class of Boundary Value Problems (BVP) of Differential Equations (DEs) with periodic coefficients. The simples such case is Mathieu's Equation
 
 $$\frac{d^2\phi_{2n}}{dy^2} + \left[a_{2n} - q\cos(2y)\right]\phi_{2n} = 0$$
 
-where $q$ is the canonical parameter and $a_{2n}(q)$ is the eigenvalue associated with each eigenfunction. What makes this library special is that the $q-$ parameter may be (purely) imaginary. As a result of this, the resulting linear differential equation becomes `non-Hermitian`. This means that in some cases, the eigenvectors become near-degenerate (infinite) and for a wide class of periodic coefficients $U$, the spectra experiences `Exceptional Points (EPs)`. To retain accurate at at arbitrary large imaginary $q$ values requires arbitrary large precision. `HillFunctions.jl` enables computing the (truncated) eigenspectra for imaginary $q$ values with `BigFloat` precision, retaining accuracy in the linear transformation between normal modes and Hills eigenfunctions.
+where $q$ is the canonical parameter and $a_{2n}(q)$ is the eigenvalue associated with each eigenfunction. What makes this library special is that the $q-$ parameter may be (purely) imaginary. As a result of this, the resulting linear differential equation becomes `non-Hermitian`. This means that in some cases, the eigenvectors become near-degenerate (infinite) and for a wide class of periodic coefficients $U$, the spectra experiences `Exceptional Points (EPs)`. To retain accurate at at arbitrary large imaginary $q$ values requires arbitrary large precision. `HillFunctions.jl` enables computing the (truncated) eigenspectra for imaginary $q$ values with `BigFloat` precision, retaining accuracy in the linear transformation between normal modes and Hill's eigenfunctions.
 
 ### Why written in Julia?
 
