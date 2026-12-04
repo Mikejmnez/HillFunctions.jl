@@ -32,10 +32,9 @@ where $q$ is the canonical parameter and $a_{2n}(q)$ is the eigenvalue associate
 
 ### Why written in Julia?
 
-The basis of the eigenvalue problem was originally written in Python. The Python cource code can be found the [Hills-Eigenvalues](https://github.com/Mikejmnez/Hills-Eigenvalues) repository. The formulas used to compute the matrix construction, eigenvector normalization, and eigenfunction computation (and mappings) can be found in our Journal of Fluid Mechanics Paper: 
+The code to solve the eigenvalue problem was originally written in Python. The Python cource code can be found the [Hills-Eigenvalues](https://github.com/Mikejmnez/Hills-Eigenvalues) repository. The formulas used to compute the matrix construction, eigenvector normalization, and eigenfunction computation (and mappings) can be found in our Journal of Fluid Mechanics Paper: 
 
 Jiménez-Urias, M. A., &amp; Haine, T. W. N. (2023). On the non-self-adjoint and multiscale character of passive scalar mixing under laminar advection. Journal of Fluid Mechanics, 973, A44. https://doi.org/10.1017/jfm.2023.748.
-
 
 
 
@@ -45,12 +44,14 @@ using HillFunctions
 
 Ny = 100
 y = range(0, π; length=Ny+1)[1:end-1]
-q = ComplexF64(0,2020) # purely imaginary
+q = Complex{BigFloat}(0, 1) # BigFloat precision (purely imaginary)
 
-Soln = solve(q, y, Neumann(), [0.5])
+Soln = solve(q, y, Neumann(), cos.(y));
 
 # get the even eigefunctions and eigenvalues
-an, Φe = Soln.an, Soln.Φe
+an, Φe = Soln.an, Soln.Φe;
 
+an[1]
+0.5724138998682218055951811674462971267781146690185241832839447692302499312121972 + 0.001887899618221751639373053050028214746073759935266849171191908846350108364841184im
 ```
 
